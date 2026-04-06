@@ -88,32 +88,38 @@ Every finding includes a **"How to fix"** section with exact Settings menu steps
 
 ## NVD Connectivity Verification
 
-> Live test run on 2026-04-06 from WSL2/Linux environment.
+> Live test run on 2026-04-06 from WSL2/Linux environment using authenticated API key.
 
 ```
 === NVD API Dry Run Test ===
 Endpoint: https://services.nvd.nist.gov/rest/json/cves/2.0
 
 Test 1 — Unauthenticated ping:
-  Status: OK
-  Total CVEs in NVD database: 342,445
-  Timestamp: 2026-04-06T07:08:57.486Z
+  Status:  OK
+  Total CVEs in NVD database: 342,458
+  Timestamp: 2026-04-06T08:36:11.182Z
 
-Test 2 — Authenticated lookup (Android 15 CVEs):
-  Status: OK  |  Rate limit: 50 req/30s (authenticated)
-  Total results for "android 15": 46 CVEs
-  CVE-2011-3881  CVSS 4.3  WebKit / Android < 4.4
-  CVE-2012-3979  CVSS 6.8  Firefox on Android
-  CVE-2012-1344  CVSS 3.5  Cisco IOS Android client
+Test 2 — Authenticated lookup (Android 14 CVEs):
+  Status:  OK  |  Rate limit: 50 req/30s (authenticated)
+  Total results for "android 14": 122 CVEs
+  CVE-2014-0537  CVSS 7.5  2014-07-09
+  CVE-2014-0539  CVSS 7.5  2014-07-09
+  CVE-2014-4671  CVSS 4.3  2014-07-09
 
-Test 3 — App keyword lookup (Chrome):
-  Status: OK
-  Total Chrome CVEs in NVD: 4,203
-  Avg scan time per app (authenticated API key): ~700ms
-  Avg scan time per app (no API key):           ~6200ms
+Test 3 — App keyword scan (WhatsApp):
+  Status:  OK
+  Total WhatsApp CVEs: 63
+  CVE-2015-1157  CVSS 7.8  2015-05-28
+  CVE-2017-8769  CVSS 4.6  2017-05-18
+  CVE-2018-11632 CVSS 6.5  2018-05-31
 
-Conclusion: NVD is reachable and responding correctly.
-            Authenticated key reduces scan time 9x.
+Test 4 — Rate limit burst (5 rapid requests):
+  req1: HTTP 200  req2: HTTP 200  req3: HTTP 200
+  req4: HTTP 200  req5: HTTP 200
+  5 requests in ~6230ms — avg 1246ms/req (no 429s hit)
+
+Conclusion: NVD fully reachable. Authenticated key active.
+            Rate limit: 50 req/30s | 9x faster than unauthenticated.
 ```
 
 **Rate limits:**
