@@ -78,8 +78,8 @@ Every finding includes a **"How to fix"** section with exact Settings menu steps
 
 ```bash
 # Clone the repo
-git clone https://github.com/ehansih/ehansih.git
-cd ehansih/android-vuln-scanner
+git clone https://github.com/ehansih/android-vuln-scanner.git
+cd android-vuln-scanner
 
 # Open in Android Studio
 # File → Open → select android-vuln-scanner/
